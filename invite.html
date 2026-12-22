@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweet Souq</title><meta name="robots" content="noindex">
+<style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff4e0;color:#2b2016;text-align:center}
+main{max-width:420px;padding:24px}h1{font-size:1.6em;margin:.2em 0}p{font-size:1.1em;line-height:1.5}
+a.b{display:block;margin:18px auto 10px;padding:16px;border-radius:16px;background:#c2410c;color:#fff;font-size:1.25em;font-weight:700;text-decoration:none}
+a.s{color:#6b5a48;font-size:.95em}[dir=rtl]{direction:rtl}</style></head>
+<body><main id="m"><h1 id="n"></h1><p id="l"></p><a class="b" id="get" href="#"></a><a class="s" id="open" href="#"></a></main>
+<script>
+var G={"scheme": "sweetsouq", "pkg": "com.spearmintapps.sweetsouq", "apple": "6850393114", "en": {"name": "Sweet Souq", "line": "Your friend invited you! Install the game and your welcome gift is waiting.", "get": "Get the game", "open": "I already have it"}, "ar": {"name": "Sweet Souq", "line": "دعاك صديقك! ثبّت اللعبة وستجد هدية الترحيب بانتظارك.", "get": "احصل على اللعبة", "open": "لديّ اللعبة"}}, ar=/^ar/i.test(navigator.language||''), T=ar?G.ar:G.en;
+var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+var ua=navigator.userAgent, android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var play='https://play.google.com/store/apps/details?id='+G.pkg+(c?'&referrer='+encodeURIComponent('c='+c):'');
+var apple='https://apps.apple.com/app/id'+G.apple, deep=G.scheme+'://invite'+(c?'?c='+c:'');
+if(ar){document.documentElement.lang='ar';document.getElementById('m').dir='rtl';}
+document.title=T.name;document.getElementById('n').textContent=T.name;document.getElementById('l').textContent=T.line;
+var get=document.getElementById('get'),op=document.getElementById('open');get.textContent=T.get;op.textContent=T.open;
+op.href=android?'intent://invite'+(c?'?c='+c:'')+'#Intent;scheme='+G.scheme+';package='+G.pkg+';S.browser_fallback_url='+encodeURIComponent(play)+';end':deep;
+if(android){get.href=play;location.replace(play);}
+else if(ios){get.href=apple;get.onclick=function(e){e.preventDefault();var go=function(){location.href=apple;};
+  try{navigator.clipboard.writeText(location.href).then(go,go);}catch(x){go();}};}
+else{get.href=apple;op.href=play;op.textContent='Google Play';}
+</script></body></html>
